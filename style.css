@@ -1,0 +1,100 @@
+:root {
+    --bg-color: #020204;
+    --text-gold: #ffd700;
+    --text-white: #f0f0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at bottom, #1a1a2e 0%, #000000 100%);
+    color: var(--text-white);
+    font-family: 'Cinzel', serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.message-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+    /* Let clicks pass through to canvas if needed */
+    animation: fadeIn 2s ease-out forwards;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    /* Subtle backing for readability */
+    border-radius: 20px;
+    backdrop-filter: blur(2px);
+}
+
+.main-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5rem;
+    color: var(--text-gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5),
+        0 0 20px rgba(255, 215, 0, 0.3),
+        0 0 30px rgba(255, 215, 0, 0.1);
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 1.5s ease-out 0.5s forwards;
+}
+
+.sub-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: #e0e0e0;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 1.5s ease-out 1.5s forwards;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3.5rem;
+    }
+
+    .sub-title {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+}
